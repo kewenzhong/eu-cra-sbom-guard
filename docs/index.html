@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU Cyber Resilience Act (CRA) 2027 Developer Checklist &amp; Free RFC 9116 security.txt Generator</title>
+  <meta name="description" content="Free interactive EU Cyber Resilience Act (Regulation (EU) 2024/2847) compliance checklist, FOSS/SaaS/Plugin exemption decision tree, CycloneDX 1.5 SBOM guide, and RFC 9116 security.txt generator for Electron, Tauri, Docker, and indie software developers." />
+  <link rel="canonical" href="https://kewenzhong.github.io/eu-cra-sbom-guard/" />
+  <meta property="og:title" content="EU Cyber Resilience Act (CRA) 2027 Developer Checklist &amp; Free RFC 9116 Generator" />
+  <meta property="og:description" content="Check if Regulation (EU) 2024/2847 applies to your open-source repo, SaaS, plugin, or desktop app, track Article 14 24h ENISA obligations, and generate RFC 9116 security.txt free." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kewenzhong.github.io/eu-cra-sbom-guard/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "EU CRA CycloneDX SBOM & CISA KEV Guard",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://github.com/marketplace/actions/eu-cra-cyclonedx-sbom-cisa-kev-guard",
+        "description": "Open-source MIT GitHub Action and interactive developer checklist for EU Cyber Resilience Act (Regulation (EU) 2024/2847) CycloneDX 1.5 SBOM generation, RFC 9116 security.txt disclosure, and Article 14 24-hour CISA KEV active exploit gating."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the EU Cyber Resilience Act (CRA) apply to open-source software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Recital 18 and Article 2 of Regulation (EU) 2024/2847, purely non-commercial free and open-source software developed outside a commercial activity is exempt. However, open-core projects, paid Pro tiers, dual-licensed commercial repositories, or maintainers charging for commercial features/support placed on the EU market qualify as Manufacturers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the EU CRA apply to SaaS, Electron/Tauri desktop apps, or paid plugins?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pure browser-only cloud SaaS without a required local client is generally outside CRA scope (covered instead by NIS2 where applicable). However, downloadable desktop/mobile/CLI binaries (Electron, Tauri, Go, Rust), self-hosted commercial Docker images, paid plugins/extensions (WordPress, Shopify, VS Code, Figma), and cloud backends acting as essential remote data processing solutions for a client app under Article 3(2) ARE in scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do EU CRA Article 14 24-hour vulnerability reporting and full CE / SBOM rules apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Article 14 mandatory reporting of actively exploited vulnerabilities (24-hour early warning, 72-hour notification, 14-day final report via the ENISA Single Reporting Platform) took effect on 11 September 2026. Full Annex I requirements, 10-year SBOM retention (Article 13(13)), and CE self-assessment apply from 11 December 2027."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --indigo: #6366f1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    .pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    h1 { font-size: 32px; line-height: 1.22; margin: 14px 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 21px; margin: 0 0 10px; }
+    p.lead { color: var(--muted); font-size: 16px; max-width: 780px; margin: 0 0 22px; }
+    .cta-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+    }
+    .btn-primary { background: var(--accent); color: #022c22; border-color: var(--accent); }
+    .btn-primary:hover { background: #34d399; }
+    .btn-indigo { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .progress-wrap {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+    .progress-bar { background: var(--accent); height: 100%; width: 0%; transition: width 0.2s; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { margin-top: 5px; transform: scale(1.2); accent-color: var(--accent); }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #1e293b;
+      color: #a5b4fc;
+      margin-left: 6px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input[type="text"], input[type="email"], input[type="url"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+    label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #a7f3d0;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    footer { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 40px; }
+    footer a { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">REGULATION (EU) 2024/2847 · ART. 14 LIVE NOW · FULL ENFORCEMENT 11 DEC 2027</span>
+    <h1>EU Cyber Resilience Act (CRA) Engineering Checklist &amp; Free <code>security.txt</code> Generator</h1>
+    <p class="lead">
+      Practical open-source compliance toolkit for <strong>Electron &amp; Tauri desktop apps</strong>, <strong>self-hosted commercial Docker software</strong>, <strong>paid plugins/extensions</strong>, and <strong>connected SaaS clients</strong> sold to EU users.
+    </p>
+
+    <div class="cta-bar">
+      <a class="btn btn-primary" href="https://crapilot.dpdns.org/?utm_source=github_pages_seo">Run Free Automated GitHub Repo SBOM &amp; CISA KEV Audit →</a>
+      <a class="btn btn-indigo" href="https://github.com/marketplace/actions/eu-cra-cyclonedx-sbom-cisa-kev-guard">Get Free GitHub Action (MIT) on Marketplace</a>
+      <a class="btn" href="https://github.com/kewenzhong/eu-cra-sbom-guard">View Source on GitHub</a>
+    </div>
+
+    <div class="card">
+      <h2>1. Quick Scope Matrix: Does Regulation (EU) 2024/2847 Apply to Your Software?</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Software Delivery &amp; Monetization Model</th>
+            <th>EU CRA Legal Status</th>
+            <th>Mandatory Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>100% Non-Commercial FOSS</strong> (no paid tiers, no paid support)</td>
+            <td style="color:#34d399;font-weight:700">EXEMPT (Recital 18)</td>
+            <td>Optional voluntary OpenSSF / CRA steward practices</td>
+          </tr>
+          <tr>
+            <td><strong>Pure Browser Cloud SaaS</strong> (no local client/agent required)</td>
+            <td style="color:#34d399;font-weight:700">EXEMPT from CRA</td>
+            <td>Governed by NIS2 / GDPR where applicable, not CRA CE marking</td>
+          </tr>
+          <tr>
+            <td><strong>Electron / Tauri / macOS / Windows / Mobile / CLI Paid App</strong></td>
+            <td style="color:#fbbf24;font-weight:700">IN SCOPE (Manufacturer)</td>
+            <td>24h ENISA KEV alerts + 10-yr CycloneDX SBOM + Module A EU DoC</td>
+          </tr>
+          <tr>
+            <td><strong>Self-Hosted Commercial Docker / Open-Core Paid Pro Tier</strong></td>
+            <td style="color:#fbbf24;font-weight:700">IN SCOPE (Manufacturer)</td>
+            <td>24h ENISA KEV alerts + 10-yr CycloneDX SBOM + CVD security.txt</td>
+          </tr>
+          <tr>
+            <td><strong>Paid WordPress / Shopify / VS Code / JetBrains / Figma Plugin</strong></td>
+            <td style="color:#fbbf24;font-weight:700">IN SCOPE (Manufacturer)</td>
+            <td>24h ENISA KEV alerts + SBOM + 5-year / lifetime support notice</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Backend Required by a Desktop/Mobile/IoT Client (Art. 3(2))</strong></td>
+            <td style="color:#f87171;font-weight:700">IN SCOPE (Remote DP)</td>
+            <td>Backend covered as essential Remote Data Processing solution</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;font-size:13px;color:var(--muted);">
+        Not sure about Annex III Class I / Class II (VPNs, password managers, browsers, firewalls)?
+        <a href="https://crapilot.dpdns.org/?utm_source=github_pages_matrix" style="color:#34d399;font-weight:600;">Test our 3-minute interactive CRA Scope Classifier (no sign-up required) →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>2. Interactive 10-Point Manufacturer Readiness Checklist</h2>
+        <span id="scoreLabel" class="pill">0 / 10 Completed (0%)</span>
+      </div>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="checklistContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Free Instant RFC 9116 <code>/.well-known/security.txt</code> Generator (CRA Annex I Part II(6))</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:0;">
+        Article 13(6) and Annex I Part II(6) require a machine-discoverable Coordinated Vulnerability Disclosure (CVD) contact point. Generate yours below in 5 seconds:
+      </p>
+      <div class="grid-2">
+        <div>
+          <label>Product / Studio Domain URL
+            <input type="url" id="genDomain" value="https://my-tauri-app.eu" oninput="renderSecTxt()" />
+          </label>
+          <label>PSIRT / Security Disclosure Email
+            <input type="email" id="genEmail" value="security@my-tauri-app.eu" oninput="renderSecTxt()" />
+          </label>
+          <label>Preferred Languages (ISO codes)
+            <input type="text" id="genLang" value="en, de, fr" oninput="renderSecTxt()" />
+          </label>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" onclick="copySecTxt()">Copy security.txt</button>
+            <a class="btn" href="https://crapilot.dpdns.org/?utm_source=github_pages_sectxt">Generate Full 6-File CRA Bundle (Annex V + VII + SBOM) →</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">Generated <code>/.well-known/security.txt</code> (RFC 9116 compliant):</div>
+          <pre id="secTxtOutput"></pre>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Maintained as open-source MIT tooling by <a href="https://github.com/kewenzhong/eu-cra-sbom-guard">eu-cra-sbom-guard</a> &amp; <a href="https://crapilot.dpdns.org/?utm_source=github_pages_footer">CRAPilot</a>. Technical engineering guidance only — not formal legal advice.
+    </footer>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { code: "Art. 2 & 3", text: "Verified whether product is a regulated 'Product with Digital Elements' (including Art. 3(2) Remote Data Processing backends) and whether Default Module A or Annex III Class I/II applies." },
+      { code: "Art. 14(2)(a)", text: "LIVE SINCE 11 SEPT 2026: Continuous monitoring comparing production dependencies against CISA KEV / EUVD actively exploited vulnerabilities for 24-hour ENISA Early Warning." },
+      { code: "Annex I.II(1)", text: "Automated machine-readable CycloneDX 1.5 (or SPDX) Software Bill of Materials (SBOM) generated on every commercial release build." },
+      { code: "Art. 13(13)", text: "Immutable 10-year (or support-period) archive retention configured for every shipped release SBOM and EU Declaration of Conformity." },
+      { code: "CycloneDX VEX", text: "Vulnerability Exploitability eXchange (VEX) ledger maintained to document unreachable transitive CVEs (not_affected) and prevent false ENISA filings." },
+      { code: "RFC 9116", text: "Machine-readable /.well-known/security.txt and Coordinated Vulnerability Disclosure (SECURITY.md) policy published publicly." },
+      { code: "Art. 13(8)", text: "Clear end-of-support date published (minimum 5 years of free security updates, or expected product lifetime if shorter)." },
+      { code: "Annex I.I(2)", text: "Secure-by-default configuration shipped out of the box with signed automatic security update delivery (e.g., signed Tauri/Electron updater or pinned container digests)." },
+      { code: "Annex VII", text: "Technical Documentation File compiled (architecture description, cybersecurity risk assessment, support period, and vulnerability handling process)." },
+      { code: "Annex V & Art. 30", text: "EU Declaration of Conformity (Annex V) drafted for signature and digital CE marking prepared ahead of 11 December 2027." }
+    ];
+
+    const saved = JSON.parse(localStorage.getItem("cra_checklist_v1") || "{}");
+    const container = document.getElementById("checklistContainer");
+
+    function renderChecklist() {
+      let done = 0;
+      container.innerHTML = ITEMS.map((it, idx) => {
+        const checked = Boolean(saved[idx]);
+        if (checked) done++;
+        return `<label class="check-item">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleItem(${idx}, this.checked)" />
+          <div>
+            <span style="color:${checked ? "#94a3b8" : "#f1f5f9"};text-decoration:${checked ? "line-through" : "none"}">${it.text}</span>
+            <span class="tag">${it.code}</span>
+          </div>
+        </label>`;
+      }).join("");
+      const pct = Math.round((done / ITEMS.length) * 100);
+      document.getElementById("scoreLabel").textContent = `${done} / ${ITEMS.length} Completed (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    window.toggleItem = function(idx, val) {
+      saved[idx] = val;
+      localStorage.setItem("cra_checklist_v1", JSON.stringify(saved));
+      renderChecklist();
+    };
+
+    window.renderSecTxt = function() {
+      const domain = (document.getElementById("genDomain").value.trim() || "https://example.eu").replace(/\/+$/, "");
+      const email = document.getElementById("genEmail").value.trim() || "security@example.eu";
+      const lang = document.getElementById("genLang").value.trim() || "en";
+      const exp = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString();
+      document.getElementById("secTxtOutput").textContent = [
+        `Contact: mailto:${email}`,
+        `Expires: ${exp}`,
+        `Preferred-Languages: ${lang}`,
+        `Canonical: ${domain}/.well-known/security.txt`,
+        `Policy: ${domain}/SECURITY.md`
+      ].join("\n");
+    };
+
+    window.copySecTxt = function() {
+      navigator.clipboard.writeText(document.getElementById("secTxtOutput").textContent);
+      alert("Copied RFC 9116 security.txt to clipboard!");
+    };
+
+    renderChecklist();
+    renderSecTxt();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kewenzhong.github.io/eu-cra-sbom-guard/sitemap.xml
